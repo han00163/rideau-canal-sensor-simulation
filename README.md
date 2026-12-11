@@ -1,7 +1,8 @@
 # Rideau Canal Skateway – Sensor Simulator
 
 Part of the CST8916 final project: a real-time monitoring system for the Rideau Canal Skateway.
-Main documentation repository: `<link to rideau-canal-monitoring>`
+- Main documentation repository: [rideau-canal-monitoring](https://github.com/han00163/rideau-canal-monitoring)
+- Web dashboard: [rideau-canal-dashboard](https://github.com/han00163/rideau-canal-dashboard)
 
 ## 1. Overview
 
@@ -14,7 +15,7 @@ It acts as three IoT sensors, one at each skateway location:
 | `fifth-avenue` | Fifth Avenue | Moderate ice, surface near −1 °C → usually **Caution** |
 | `nac` | NAC | Thinner ice, surface near 0 °C → mostly **Unsafe**, sometimes Caution |
 
-Every 10 seconds each device sends one JSON reading to Azure IoT Hub with ice thickness, surface temperature, snow accumulation and external temperature. Values change gradually: each one takes a small random step and is pulled back toward the location's baseline, so the data looks like slowly changing ice and weather rather than random noise. Azure Stream Analytics then aggregates the readings into 5-minute windows.
+Every 10 seconds each device sends one JSON reading to Azure IoT Hub with ice thickness, surface temperature, snow accumulation and external temperature. Values change gradually: each one takes a small random step and is pulled back toward the location's baseline, so the data looks like slowly changing ice and weather rather than random noise. Azure Stream Analytics then aggregates the readings into 5-minute windows and decides each location's safety status (see the [main documentation](https://github.com/han00163/rideau-canal-monitoring)).
 
 ### Technologies used
 - Python 3.12
@@ -30,7 +31,7 @@ Every 10 seconds each device sends one JSON reading to Azure IoT Hub with ice th
 
 Windows PowerShell:
 ```powershell
-git clone <this repository URL>
+git clone https://github.com/han00163/rideau-canal-sensor-simulation.git
 cd rideau-canal-sensor-simulation
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -39,7 +40,7 @@ pip install -r requirements.txt
 
 macOS / Linux:
 ```bash
-git clone <this repository URL>
+git clone https://github.com/han00163/rideau-canal-sensor-simulation.git
 cd rideau-canal-sensor-simulation
 python3 -m venv .venv
 source .venv/bin/activate
@@ -85,7 +86,7 @@ Simulating 3 devices every 10 s, DRY RUN (nothing is sent). Press Ctrl+C to stop
 ```
 The status in brackets is for the console only. The official safety status is calculated by Stream Analytics from the 5-minute averages.
 
-**IoT Hub Free tier:** 3 devices × 6 messages/minute = 1,080 messages per hour, so the 8,000 messages/day limit allows about 7 hours of running per day. Stop the simulator when you are not testing.
+**IoT Hub Free tier:** 3 devices × 6 messages/minute = 1,080 messages per hour, so the 8,000 messages/day limit allows about 7 hours of running per day. 
 
 ## 6. Code Structure
 
@@ -147,4 +148,4 @@ Key parts of `sensor_simulator.py`:
 ## AI Tools Disclosure
 - **Tool:** Claude (Anthropic)
 - **Purpose:** Drafting the simulator code, configuration and this README
-- **Extent:** <describe what you changed, tested and verified yourself>
+- **Extent:** the code and this README were drafted with AI assistance, then reviewed, run and tested by me (dry runs, a 5-minute test that delivered all 90 messages, and live runs feeding Stream Analytics). 
