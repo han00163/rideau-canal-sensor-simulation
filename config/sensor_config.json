@@ -1,0 +1,45 @@
+{
+  "_comment": "Baseline conditions per location. Each reading drifts around these values (random walk pulled back toward the baseline), so each location tends toward a different safety status: Dow's Lake Safe, Fifth Avenue Caution, NAC near the Caution/Unsafe line.",
+  "interval_seconds": 10,
+  "devices": [
+    {
+      "location": "dows-lake",
+      "display_name": "Dow's Lake",
+      "connection_env": "DOWS_LAKE_CONN_STR",
+      "baseline": {
+        "iceThickness": 33.0,
+        "surfaceTemperature": -6.0,
+        "snowAccumulation": 4.0,
+        "externalTemperature": -9.0
+      }
+    },
+    {
+      "location": "fifth-avenue",
+      "display_name": "Fifth Avenue",
+      "connection_env": "FIFTH_AVENUE_CONN_STR",
+      "baseline": {
+        "iceThickness": 27.5,
+        "surfaceTemperature": -1.2,
+        "snowAccumulation": 7.0,
+        "externalTemperature": -3.0
+      }
+    },
+    {
+      "location": "nac",
+      "display_name": "NAC",
+      "connection_env": "NAC_CONN_STR",
+      "baseline": {
+        "iceThickness": 25.0,
+        "surfaceTemperature": 0.2,
+        "snowAccumulation": 10.0,
+        "externalTemperature": 1.0
+      }
+    }
+  ],
+  "drift": {
+    "iceThickness": { "step": 0.4, "pull": 0.15, "min": 15.0, "max": 45.0 },
+    "surfaceTemperature": { "step": 0.5, "pull": 0.15, "min": -20.0, "max": 5.0 },
+    "snowAccumulation": { "step": 0.6, "pull": 0.10, "min": 0.0, "max": 30.0 },
+    "externalTemperature": { "step": 0.6, "pull": 0.15, "min": -30.0, "max": 8.0 }
+  }
+}

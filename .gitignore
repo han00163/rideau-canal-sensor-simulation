@@ -1,24 +1,15 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-.env
+.venv/
 venv/
 env/
-.venv/
 
-# Local verification only
-/tests/
-
-# Secrets – NEVER commit connection strings
+# Secrets - device connection strings live here. NEVER commit.
+.env
 .env.local
-secrets.sh
 
-# VS Code
+# Editors and OS
 .vscode/
-
-# macOS
+.idea/
 .DS_Store
-
-# Azure deployment artifacts
-.azure/
